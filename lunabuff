@@ -1,0 +1,153 @@
+' ======================
+'        計時器
+' ======================
+
+Dim BuffA計時
+Dim BuffB計時
+Dim 掉寶1計時
+Dim 掉寶3A計時
+Dim 掉寶3B計時
+Dim 防卡計時
+
+BuffA計時 = Timer()
+BuffB計時 = Timer()
+掉寶1計時 = Timer()
+掉寶3A計時 = Timer()
+掉寶3B計時 = Timer()
+防卡計時 = Timer()
+
+
+' ======================
+'       主循環
+' ======================
+
+Do
+
+    ' ======================
+    '        打怪
+    ' ======================
+
+    KeyPress "Tab", 1
+    Delay 120
+
+    KeyPress "2", 1
+    Delay 150
+
+    KeyPress "Tab", 1
+    Delay 120
+
+    KeyPress "3", 1
+    Delay 300
+
+    KeyPress "Tab", 1
+    Delay 120
+
+    KeyPress "4", 1
+    Delay 300
+
+    KeyPress "Tab", 1
+    Delay 120
+
+    KeyPress "5", 1
+    Delay 300
+
+
+    ' ======================
+    '   1小時掉寶（最高優先）
+    ' ======================
+
+    If Timer() - 掉寶1計時 > 3600 Then
+
+        Delay 300
+
+        KeyPress "8", 1
+        Delay 600
+
+        KeyPress "Enter", 2
+        Delay 300
+
+        掉寶1計時 = Timer()
+
+    ElseIf Timer() - 掉寶3A計時 > 10800 Then
+
+        Delay 300
+
+        KeyPress "9", 1
+        Delay 600
+
+        KeyPress "Enter", 2
+        Delay 300
+
+        掉寶3A計時 = Timer()
+
+    ElseIf Timer() - 掉寶3B計時 > 10800 Then
+
+        Delay 300
+
+        KeyPress "0", 1
+        Delay 600
+
+        KeyPress "Enter", 2
+        Delay 300
+
+        掉寶3B計時 = Timer()
+
+    End If
+
+
+    ' ======================
+    '     Buff A（1小時）
+    ' ======================
+
+    If Timer() - BuffA計時 > 3600 Then
+
+        Delay 300
+
+        KeyPress "6", 1
+        Delay 600
+
+        BuffA計時 = Timer()
+
+    End If
+
+
+    ' ======================
+    '     Buff B（1小時）
+    ' ======================
+
+    If Timer() - BuffB計時 > 3600 Then
+
+        Delay 300
+
+        KeyPress "7", 1
+        Delay 600
+
+        BuffB計時 = Timer()
+
+    End If
+
+
+    ' ======================
+    '        防卡死
+    ' ======================
+
+    If Timer() - 防卡計時 > 120 Then
+
+        KeyPress "Tab", 1
+        Delay 150
+
+        KeyPress "Tab", 1
+        Delay 150
+
+        防卡計時 = Timer()
+
+    End If
+
+
+    ' ======================
+    '      隨機延遲
+    ' ======================
+
+    Delay 100 + Int(Rnd() * 120)
+
+Loop
